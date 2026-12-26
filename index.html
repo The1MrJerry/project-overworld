@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Overworld — Join the server</title>
+  <meta name="description" content="Join Project Overworld, a private Minecraft survival server for Java and Bedrock. Find the server address, gamertag, optional modpacks, voice chat setup and rules.">
+  <meta name="theme-color" content="#0c1916">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/overworld.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/DMSans_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply a saved preference before the first paint. Storage can be off in private browsing.
+    try {
+      if (localStorage.getItem('overworld-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#join">Skip to connection details</a>
+
+  <!-- Small line icons shared by interactive controls. -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+      <path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+    </symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+    </symbol>
+    <symbol id="key" viewBox="0 0 24 24">
+      <path d="M14 14a6 6 0 1 0-4-4L2.5 17.5v4H7v-3h3v-2h2Z"/>
+      <circle cx="16.8" cy="7.2" r=".8"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="#top" aria-label="Project Overworld home">
+        <span class="crest"><img src="assets/overworld.webp" width="1254" height="1254" alt=""></span>
+        <span>Project Overworld</span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#join" aria-current="location">Join</a>
+        <a href="#modpacks">Modpacks</a>
+        <a href="#voice">Voice chat</a>
+        <a href="#rules">Rules</a>
+      </nav>
+      <div class="header-actions" hidden>
+        <button class="icon-button" id="theme" type="button" aria-label="Switch to light theme">
+          <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+          <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <button class="icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation">
+          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="landscape">
+      <picture>
+        <source media="(max-width: 699px)" srcset="assets/valley-small.webp">
+        <img src="assets/valley.webp" width="2172" height="724" fetchpriority="high" alt="">
+      </picture>
+      <div class="hero-title">
+        <h1><img src="assets/wordmark.svg" width="1014" height="244" alt="Project Overworld"></h1>
+        <p>A private Minecraft survival server</p>
+      </div>
+    </div>
+
+    <section class="page-width join" id="join" aria-labelledby="join-title">
+      <h2 class="sr-only" id="join-title">Join the server</h2>
+      <div class="editions">
+        <article class="edition" aria-labelledby="java-title">
+          <div class="edition-heading">
+            <img class="block pixel" src="assets/grass.svg" alt="" width="60" height="60">
+            <div>
+              <h3 id="java-title">Java Edition <span class="version">26.3</span></h3>
+              <p>Windows, macOS &amp; Linux</p>
+            </div>
+          </div>
+          <p class="connection-label" id="address-label">Server address</p>
+          <div class="connection">
+            <code id="address" aria-labelledby="address-label">edu-perceived.tun.ply.gg</code>
+            <button type="button" class="copy-button" data-copy="address" aria-label="Copy server address" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="java-options">
+            <details class="join-guide">
+              <summary>How to join<span class="sr-only"> on Java</span><svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary>
+              <div class="answer">
+                <p>We recommend either <a href="#modpacks">modpack</a> for proximity voice chat. Prefer vanilla? You can join with the steps below.</p>
+                <ol>
+                  <li>Open the Minecraft Launcher. Select <strong>Java Edition</strong>, choose <strong>26.3</strong> and press <strong>Play</strong>.</li>
+                  <li>Click <strong>Multiplayer</strong>, then <strong>Add Server</strong>.</li>
+                  <li>Name it <strong>Project Overworld</strong> and paste the address above into <strong>Server Address</strong>.</li>
+                  <li>Click <strong>Done</strong>. Select Project Overworld and click <strong>Join Server</strong>.</li>
+                </ol>
+                <details class="small-help">
+                  <summary>Can’t find 26.3?<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary>
+                  <p>Open <strong>Installations</strong> in the Minecraft Launcher and select <strong>New installation</strong>. Choose <strong>release 26.3</strong> under Version and click <strong>Create</strong>. Return to the Play tab and select that installation.</p>
+                </details>
+              </div>
+            </details>
+            <a class="voice-invite" href="#modpacks">Want voice chat?</a>
+          </div>
+        </article>
+
+        <article class="edition" aria-labelledby="bedrock-title">
+          <div class="edition-heading">
+            <img class="block pixel" src="assets/bedrock.svg" alt="" width="60" height="60">
+            <div>
+              <h3 id="bedrock-title">Bedrock Edition</h3>
+              <p>Console, mobile &amp; Windows</p>
+            </div>
+          </div>
+          <p class="connection-label" id="gamertag-label">Gamertag to add</p>
+          <div class="connection">
+            <code id="gamertag" aria-labelledby="gamertag-label">ProjOverworld</code>
+            <button type="button" class="copy-button" data-copy="gamertag" aria-label="Copy gamertag" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <details class="join-guide">
+            <summary>How to join<span class="sr-only"> on Bedrock</span><svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div class="answer">
+              <ol>
+                <li>Open <strong>Minecraft</strong>.</li>
+                <li>Add <strong>ProjOverworld</strong> as a friend.</li>
+                <li>Join them from your <strong>Friends</strong> list.</li>
+              </ol>
+              <p>No mods or extra launchers needed.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <p id="copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <!-- WHITELIST: Replace the second sentence with your preferred contact or invite link. -->
+      <div class="whitelist" id="whitelist">
+        <svg class="icon" aria-hidden="true"><use href="#key"/></svg>
+        <p><strong>Need to be whitelisted?</strong> Ask the person who invited you.</p>
+      </div>
+    </section>
+
+    <section id="modpacks" class="page-width modpacks" aria-labelledby="modpacks-title">
+      <h2 id="modpacks-title">Java modpacks</h2>
+      <p class="intro">If you can, join us in voice chat! Both packs let you talk to nearby friends on Java and Bedrock. Vanilla players are always welcome.</p>
+
+      <!-- DOWNLOADS: Put each .mrpack path into the matching data-file below.
+           Leave it empty to show the disabled "Coming soon" button. -->
+      <div class="packs">
+        <article class="pack">
+          <img class="pixel" src="assets/pickaxe.svg" alt="" width="48" height="48">
+          <div>
+            <h3>Overworld Essentials</h3>
+            <p>A lightweight pack with proximity voice chat, the mods it needs and tested performance improvements.</p>
+          </div>
+          <a class="download" data-file="" aria-disabled="true" role="link">
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+            <span>Coming soon</span>
+          </a>
+        </article>
+        <article class="pack">
+          <img class="pixel" src="assets/diamond.svg" alt="" width="48" height="48">
+          <div>
+            <h3>Jerry’s Choice</h3>
+            <p>Essentials with my favorite vanilla-friendly extras. Possible picks include Distant Horizons, Chat Heads and 3D Skin Layers.</p>
+          </div>
+          <a class="download" data-file="" aria-disabled="true" role="link">
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+            <span>Coming soon</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="installation" id="install">
+        <div>
+          <h3>How to install a modpack</h3>
+          <details class="small-help">
+            <summary>What is Prism Launcher?<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <p>Prism Launcher is a free app that manages Minecraft versions and mods. It keeps each setup separate so you can switch back to vanilla anytime. You use your existing Minecraft account.</p>
+          </details>
+        </div>
+        <div class="steps">
+          <details>
+            <summary>
+              <span class="step-number">1</span>
+              <span><strong>Get a launcher</strong> Download Prism Launcher or Modrinth and sign in with your Minecraft account.</span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+            </summary>
+            <div class="answer">
+              <p>Choose just one. Download the installer for your computer, open it and follow the prompts.</p>
+              <div class="launchers">
+                <a href="https://prismlauncher.org/download/" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Prism Launcher<span class="sr-only"> (opens in new tab)</span>
+                </a>
+                <a href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Modrinth<span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </div>
+              <p>Use the Microsoft account you play Java Edition with. In Prism, open <strong>Settings</strong>, choose <strong>Accounts</strong> and add your Microsoft account. In Modrinth, choose the Minecraft sign-in option.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="step-number">2</span>
+              <span><strong>Download a modpack</strong> Choose one pack above and import it into your launcher.</span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+            </summary>
+            <div class="answer">
+              <p>Save the <code>.mrpack</code> file in Downloads. You don’t need to unzip it. While a pack says “Coming soon,” you can <a href="#join">join with vanilla</a>.</p>
+              <p>In <strong>Prism Launcher</strong>, choose <strong>Add Instance</strong>, then <strong>Import</strong>. Browse to the file, select it and click <strong>OK</strong>.</p>
+              <p>In <strong>Modrinth</strong>, click the <strong>+</strong> button and choose <strong>From file</strong>. Select your download, then let the app install the mods.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="step-number">3</span>
+              <span><strong>Play</strong> Launch the instance and join Project Overworld.</span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+            </summary>
+            <div class="answer">
+              <p>An instance is the Minecraft setup you just imported. Double-click it in Prism or press <strong>Play</strong> in Modrinth.</p>
+              <p>Open <strong>Multiplayer</strong>. If Project Overworld isn’t listed, click <strong>Add Server</strong>, paste the <a href="#join">Java server address</a> and click <strong>Done</strong>. Select it and click <strong>Join Server</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="voice" id="voice" aria-labelledby="voice-title">
+      <img src="assets/campfire.webp" alt="" width="2172" height="724" loading="lazy">
+      <div class="page-width">
+        <div class="voice-text">
+          <h2 id="voice-title">There’s voice chat?</h2>
+          <p class="intro">Yep! Walk up to a friend and you’ll hear each other, even across Java and Bedrock. Proximity chat is completely optional.</p>
+          <h3>Java Edition</h3>
+          <p>Both modpacks include voice chat. Once you join, press <kbd>V</kbd> and follow the setup prompts.</p>
+          <p>Managing your own mods? Install <a href="https://modrinth.com/mod/simple-voice-chat" target="_blank" rel="noopener noreferrer">Simple Voice Chat<span class="sr-only"> (opens in new tab)</span></a> for your Minecraft version and mod loader.</p>
+          <h3>Bedrock Edition</h3>
+          <p>Type <code>/voice</code> in Minecraft chat. Open the link in your browser and follow the setup instructions. Keep the tab open while you play.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES: Edit, add or remove individual list items. -->
+    <section class="page-width rules" id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">Server rules</h2>
+      <ul role="list">
+        <li><img class="pixel" src="assets/house.svg" width="32" height="32" alt="">Respect other players’ builds. No destructive griefing.</li>
+        <li><img class="pixel" src="assets/chest.svg" width="32" height="32" alt="">Small pranks are fine. Don’t steal valuables or wipe out someone’s supplies.</li>
+        <li><img class="pixel" src="assets/sprout.svg" width="32" height="32" alt="">Keep the world neat. Take down temporary builds when you’re done.</li>
+        <li><img class="pixel" src="assets/shield.svg" width="32" height="32" alt="">Play fair. No hacks, X-ray or unfair exploits.</li>
+        <li><img class="pixel" src="assets/heart.svg" width="32" height="32" alt="">Respect each other and use common sense.</li>
+      </ul>
+    </section>
+
+    <!-- Future FAQ / troubleshooting: copy a details block from the guides above. -->
+  </main>
+
+  <footer>
+    <div class="page-width footer-inner">
+      <img src="assets/overworld.webp" width="78" height="78" alt="Project Overworld">
+      <p>Not an official Minecraft server.<br>Not approved by or associated with Mojang or Microsoft.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
