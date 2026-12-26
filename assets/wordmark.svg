@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1014 244" fill-rule="evenodd">
+  <title>Project Overworld</title>
+  <defs>
+    <linearGradient id="ivory" x2="0" y2="1">
+      <stop stop-color="#fffdf1"/>
+      <stop offset=".58" stop-color="#fff8df"/>
+      <stop offset="1" stop-color="#f8eaca"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffe458"/>
+      <stop offset="1" stop-color="#ffbe00"/>
+    </linearGradient>
+    <!-- Letter outlines follow the square-cornered counters in the server emblem. -->
+    <g id="project">
+      <path d="M0 0h44l8 8v21l-8 8H19v15H0zm19 14v10h14V14Z"/>
+      <path transform="translate(84)" d="M0 0h44l8 8v20l-8 8 10 16H32l-9-16h-4v16H0zm19 14v10h14V14Z"/>
+      <path transform="translate(168)" d="M8 0h36l8 8v36l-8 8H8l-8-8V8zm11 14v24h14V14Z"/>
+      <path transform="translate(252)" d="M33 0h19v44l-8 8H8l-8-8V29h18v9h15Z"/>
+      <path transform="translate(336)" d="M0 0h50v14H19v6h24v12H19v6h31v14H0Z"/>
+      <path transform="translate(420)" d="M8 0h36l8 8v13H33v-7H19v24h14v-7h19v13l-8 8H8l-8-8V8Z"/>
+      <path transform="translate(504)" d="M0 0h52v15H36v37H16V15H0Z"/>
+    </g>
+    <path id="o" d="M20 0h60l20 20v96l-20 20H20L0 116V20zm16 36v64h28V36Z"/>
+    <path id="r" d="M0 0h81l19 19v50L82 87l22 49H64L45 92h-9v44H0zm36 33v26h28V33Z"/>
+    <g id="overworld">
+      <use href="#o"/>
+      <path transform="translate(109)" d="M0 0h38l14 84L66 0h38L79 136H25Z"/>
+      <path transform="translate(222)" d="M0 0h84v33H36v18h37v31H36v21h48v33H0Z"/>
+      <use href="#r" x="315"/>
+      <path transform="translate(424)" d="M0 0h37l12 73L61 0h26l12 73 12-73h37l-23 136H86l-12-50-12 50H23Z"/>
+      <use href="#o" x="581"/>
+      <use href="#r" x="690"/>
+      <path transform="translate(799)" d="M0 0h36v100h46v36H0Z"/>
+      <path transform="translate(890)" d="M0 0h80l20 20v96l-20 20H0zm36 36v64h28V36Z"/>
+    </g>
+  </defs>
+  <path fill="#08232a" d="M40 110h44v80H40Z M355 100h44v50h-44Z M620 110h44v80h-44Z M726 100h44v50h-44Z M930 110h44v80h-44Z"/>
+  <g fill="#08232a" stroke="#08232a" stroke-linejoin="bevel">
+    <use href="#project" x="229" y="17" stroke-width="18"/>
+    <use href="#project" x="229" y="10" stroke-width="18"/>
+    <use href="#overworld" x="12" y="96" stroke-width="21"/>
+    <use href="#overworld" x="12" y="81" stroke-width="21"/>
+  </g>
+  <use href="#project" x="229" y="16" fill="#bd7305"/>
+  <use href="#project" x="229" y="10" fill="url(#sun)"/>
+  <use href="#overworld" x="12" y="95" fill="#918f82"/>
+  <use href="#overworld" x="12" y="89" fill="#c7bc9e"/>
+  <use href="#overworld" x="12" y="81" fill="url(#ivory)"/>
+</svg>
